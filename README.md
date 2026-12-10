@@ -50,6 +50,19 @@ El briefing no facilita fecha, ubicación exacta, recorrido definitivo ni lista 
 
 **Aplicación desplegada:** PENDIENTE — añade aquí la URL pública de Vercel.
 
+## Lista de comprobación de auditoría
+- [x] Angular con componentes standalone.
+- [x] Enrutado con `provideRouter` para las cinco secciones.
+- [x] Filtrado reactivo con `signal` y `computed`.
+- [x] Datos de catálogo en JSON local.
+- [x] Tokens SCSS centralizados en `_variables.scss`.
+- [x] Maquetación con Grid y Flexbox.
+- [x] Indicador `:focus-visible` y enlace para saltar al contenido.
+- [x] Breakpoints específicos para móvil, tablet y escritorio.
+- [ ] Prueba visual real en 375px, 768px y 1440px en navegador.
+- [ ] Build de producción final después de instalar dependencias.
+- [ ] Repositorio GitHub público y despliegue Vercel comprobados.
+
 ## Control de versiones
 El repositorio contiene el commit inicial de creación y los commits de mejora añadidos durante la revisión. Continúa el historial con commits descriptivos:
 ```bash
@@ -64,7 +77,7 @@ Validaciones recomendadas antes de entregar:
 - Ejecutar `npm install` y `npm run build`.
 - Probar todas las rutas y el filtrado de categorías.
 - Probar el formulario con datos válidos e inválidos.
-- Comprobar la vista a 375px, 768px y 1440px.
+- Comprobar la vista a 375px (regla específica `max-width: 375px`), 768px (tablet `min-width: 768px`), y 1440px (`min-width: 1440px`).
 - Revisar navegación por teclado y atributos alt.
 - Confirmar el despliegue público y los enlaces de este README.
 

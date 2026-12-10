@@ -216,6 +216,11 @@ h1 em, h2 em { color: $color-leather; font-weight: 500; }
   .site-footer__copy { grid-column: auto; }
   .swatch-grid { grid-template-columns: repeat(2, 1fr); }
 }
+@media (max-width: 375px) {
+  .container, .site-header__inner, .site-footer__inner { width: calc(100% - 24px); }
+  .hero h1 { font-size: 39px; }
+  .page-hero h1 { font-size: 37px; }
+}
 @media (max-width: 400px) {
   .container, .site-header__inner, .site-footer__inner { width: calc(100% - 30px); }
   .brand__text strong { font-size: 10px; }
