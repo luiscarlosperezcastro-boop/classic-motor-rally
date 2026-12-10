@@ -7,6 +7,8 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 button, a, input, select { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid $color-gold; outline-offset: 4px; }
+.skip-link { position: absolute; top: -60px; left: 12px; z-index: 20; padding: 10px 14px; background: $color-gold; color: $color-ink; font-weight: 700; }
+.skip-link:focus { top: 12px; }
 .container { width: min(calc(100% - 40px), $container); margin-inline: auto; }
 .app-main { min-height: 60vh; }
 .section-pad { padding-block: 76px; }
@@ -163,6 +165,16 @@ h1 em, h2 em { color: $color-leather; font-weight: 500; }
 .sample-badge { padding: 7px 12px; background: $color-ivory; color: $color-racing; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
 .spacing-samples { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: $color-muted; font-size: 10px; }
 .spacing-samples i { display: block; height: 22px; background: $color-gold; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .site-header__inner { width: calc(100% - 40px); }
+  .site-nav { gap: 12px; }
+  .site-nav a { font-size: 10px; }
+  .hero { min-height: 560px; }
+  .vehicle-grid { grid-template-columns: repeat(2, 1fr); }
+  .schedule-layout, .register-layout { gap: 4%; }
+}
+
 @media (min-width: 1440px) {
   .hero { min-height: 700px; }
   .container, .site-header__inner, .site-footer__inner { width: min(calc(100% - 80px), 1240px); }

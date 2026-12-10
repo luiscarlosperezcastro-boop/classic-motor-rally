@@ -6,6 +6,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
   template: `
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <div class="site-header__inner">
         <a class="brand" routerLink="/" aria-label="Classic Motor, inicio">
@@ -13,8 +14,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
           <span class="brand__text"><strong>CLASSIC MOTOR</strong><small>CLUB · DESDE 1984</small></span>
         </a>
         <button class="menu-toggle" type="button" (click)="menuOpen.set(!menuOpen())"
-          [attr.aria-expanded]="menuOpen()" aria-label="Abrir o cerrar menú">☰</button>
-        <nav class="site-nav" [class.site-nav--open]="menuOpen()" aria-label="Navegación principal">
+          [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'" aria-controls="navegacion-principal">☰</button>
+        <nav id="navegacion-principal" class="site-nav" [class.site-nav--open]="menuOpen()" aria-label="Navegación principal">
           <a routerLink="/" routerLinkActive="site-nav__link--active" [routerLinkActiveOptions]="{exact:true}" (click)="menuOpen.set(false)">Inicio</a>
           <a routerLink="/vehiculos" routerLinkActive="site-nav__link--active" (click)="menuOpen.set(false)">Vehículos</a>
           <a routerLink="/itinerario" routerLinkActive="site-nav__link--active" (click)="menuOpen.set(false)">Itinerario</a>

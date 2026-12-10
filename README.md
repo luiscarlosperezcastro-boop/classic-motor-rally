@@ -35,6 +35,10 @@ El resultado de producción se genera en `dist/classic-motor-rally/browser`.
 - `/inscripcion` Formulario validado
 - `/guia-estilo` Guía de estilo interactiva
 
+## Datos de demostración que debes confirmar
+
+El briefing no facilita fecha, ubicación exacta, recorrido definitivo ni lista real de inscritos. Por ello, los vehículos, horarios y el punto de encuentro que aparecen en la maqueta son contenido de ejemplo y deben sustituirse/confirmarse con los datos oficiales antes de presentar la web como información real del evento. El formulario solo valida en el navegador; no guarda ni envía inscripciones.
+
 ## Publicación
 1. Crea un repositorio público en GitHub y sube esta carpeta.
 2. En Vercel, importa el repositorio.
@@ -47,7 +51,7 @@ El resultado de producción se genera en `dist/classic-motor-rally/browser`.
 **Aplicación desplegada:** PENDIENTE — añade aquí la URL pública de Vercel.
 
 ## Control de versiones
-Se ha inicializado Git en esta carpeta. Continúa el historial con commits descriptivos:
+El repositorio contiene el commit inicial de creación y los commits de mejora añadidos durante la revisión. Continúa el historial con commits descriptivos:
 ```bash
 git add .
 git commit -m "feat: añadir catálogo de vehículos"

@@ -24,7 +24,7 @@ import { RouterLink } from '@angular/router';
       <div class="container">
         <div class="section-heading"><div><p class="eyebrow">PIEZAS CON HISTORIA</p><h2>Iconos del asfalto</h2></div><a class="text-link" routerLink="/vehiculos">Ver catálogo completo <span>→</span></a></div>
         <div class="featured__grid">
-          <article class="feature-card"><img src="https://images.unsplash.com/photo-150373?auto=format&fit=crop&w=900&q=80" alt="Automóvil clásico deportivo de colección"><div><span class="feature-card__year">1965 · GRAN TURISMO</span><h3>Elegancia atemporal</h3><p>Diseño, carácter y mecánica con personalidad.</p></div></article>
+          <article class="feature-card"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Automóvil clásico deportivo de colección"><div><span class="feature-card__year">1965 · GRAN TURISMO</span><h3>Elegancia atemporal</h3><p>Diseño, carácter y mecánica con personalidad.</p></div></article>
           <article class="feature-card"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Detalle de un automóvil clásico"><div><span class="feature-card__year">1972 · DEPORTIVO</span><h3>Ingeniería con alma</h3><p>Máquinas creadas para disfrutar cada curva.</p></div></article>
           <article class="feature-card"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Coche deportivo clásico en carretera"><div><span class="feature-card__year">1980 · CLÁSICO</span><h3>Legado sobre ruedas</h3><p>Historias que siguen escribiéndose en la carretera.</p></div></article>
         </div>
