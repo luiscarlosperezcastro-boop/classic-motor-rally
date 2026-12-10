@@ -1,0 +1,67 @@
+# Classic Motor — I Rally & Concentración Histórica
+
+Proyecto frontend académico para DIW-T1 (DAW). Aplicación Angular con componentes standalone, rutas, Signals, catálogo JSON local y estilos SCSS con metodología BEM.
+
+## Requisitos
+- Node.js 20.19+ o 22.12+
+- npm
+- Visual Studio Code (recomendado)
+
+## Instalación y ejecución
+```bash
+npm install
+npm start
+```
+Abre `http://localhost:4200`.
+
+## Compilar
+```bash
+npm run build
+```
+El resultado de producción se genera en `dist/classic-motor-rally/browser`.
+
+## Estructura
+- `src/app/pages/`: páginas Inicio, Vehículos, Itinerario, Inscripción y Guía de estilo.
+- `src/app/components/`: cabecera y pie reutilizables.
+- `src/app/app.routes.ts`: rutas con `provideRouter`.
+- `src/assets/data/vehicles.json`: datos locales del catálogo.
+- `src/styles/_variables.scss`: tokens de color, tipografía y espaciado.
+- `src/styles.scss`: estilos globales, BEM y breakpoints responsive.
+
+## Rutas
+- `/` Inicio
+- `/vehiculos` Catálogo filtrable
+- `/itinerario` Programa y ruta esquemática
+- `/inscripcion` Formulario validado
+- `/guia-estilo` Guía de estilo interactiva
+
+## Publicación
+1. Crea un repositorio público en GitHub y sube esta carpeta.
+2. En Vercel, importa el repositorio.
+3. Framework Preset: Angular. Build command: `npm run build`.
+4. Output directory: `dist/classic-motor-rally/browser`.
+5. Si utilizas rutas profundas, configura fallback a `index.html` (Vercel suele resolverlo automáticamente para proyectos SPA; si no, añade `vercel.json` con rewrites).
+
+**Repositorio público:** PENDIENTE — añade aquí la URL de tu repositorio GitHub.
+
+**Aplicación desplegada:** PENDIENTE — añade aquí la URL pública de Vercel.
+
+## Control de versiones
+Se ha inicializado Git en esta carpeta. Continúa el historial con commits descriptivos:
+```bash
+git add .
+git commit -m "feat: añadir catálogo de vehículos"
+```
+
+## Declaración de herramientas de apoyo e Inteligencia Artificial
+Se ha utilizado ChatGPT como herramienta de apoyo para planificar la estructura del proyecto, generar una primera propuesta de componentes Angular standalone, plantear el filtrado reactivo con Signals, preparar el JSON de ejemplo y desarrollar la base visual SCSS y la documentación. El alumno debe revisar, probar y comprender el código, adaptar los contenidos del evento y verificar el funcionamiento en su entorno. Las imágenes se cargan desde URLs externas de Unsplash. El formulario valida los datos en el navegador y no realiza envíos a un backend.
+
+Validaciones recomendadas antes de entregar:
+- Ejecutar `npm install` y `npm run build`.
+- Probar todas las rutas y el filtrado de categorías.
+- Probar el formulario con datos válidos e inválidos.
+- Comprobar la vista a 375px, 768px y 1440px.
+- Revisar navegación por teclado y atributos alt.
+- Confirmar el despliegue público y los enlaces de este README.
+
+«El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».

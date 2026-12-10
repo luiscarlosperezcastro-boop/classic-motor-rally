@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "brand": "Porsche",
+    "model": "911 clásico",
+    "year": 1973,
+    "category": "Deportivo",
+    "power": "190 CV",
+    "history": "Una silueta inconfundible que representa la esencia del deportivo europeo.",
+    "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80",
+    "alt": "Porsche 911 clásico de color oscuro"
+  },
+  {
+    "id": 2,
+    "brand": "Mercedes-Benz",
+    "model": "280 SL Pagoda",
+    "year": 1968,
+    "category": "Gran Turismo",
+    "power": "170 CV",
+    "history": "Un icono de elegancia y confort, reconocido por su techo de líneas singulares.",
+    "image": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1000&q=80",
+    "alt": "Mercedes clásico descapotable"
+  },
+  {
+    "id": 3,
+    "brand": "Jaguar",
+    "model": "E-Type",
+    "year": 1965,
+    "category": "Deportivo",
+    "power": "265 CV",
+    "history": "Diseño británico y prestaciones que lo convirtieron en una leyenda.",
+    "image": "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1000&q=80",
+    "alt": "Jaguar deportivo clásico"
+  },
+  {
+    "id": 4,
+    "brand": "Ford",
+    "model": "Escort Mk1",
+    "year": 1970,
+    "category": "Rally",
+    "power": "115 CV",
+    "history": "Un protagonista de los tramos cronometrados y de la competición histórica.",
+    "image": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=80",
+    "alt": "Coche clásico de competición"
+  },
+  {
+    "id": 5,
+    "brand": "Alfa Romeo",
+    "model": "Spider Duetto",
+    "year": 1972,
+    "category": "Clásico",
+    "power": "132 CV",
+    "history": "Un descapotable italiano con una personalidad marcada por el diseño y la ligereza.",
+    "image": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=80",
+    "alt": "Automóvil clásico deportivo"
+  },
+  {
+    "id": 6,
+    "brand": "BMW",
+    "model": "2002 tii",
+    "year": 1974,
+    "category": "Clásico",
+    "power": "130 CV",
+    "history": "La berlina compacta que ayudó a definir el carácter deportivo de la marca.",
+    "image": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=80",
+    "alt": "BMW clásico de colección"
+  }
+]
