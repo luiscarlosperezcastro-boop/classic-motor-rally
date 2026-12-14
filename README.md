@@ -46,9 +46,9 @@ El briefing no facilita fecha, ubicación exacta, recorrido definitivo ni lista 
 4. Output directory: `dist/classic-motor-rally/browser`.
 5. Si utilizas rutas profundas, configura fallback a `index.html` (Vercel suele resolverlo automáticamente para proyectos SPA; si no, añade `vercel.json` con rewrites).
 
-**Repositorio público:** PENDIENTE — añade aquí la URL de tu repositorio GitHub.
+**Repositorio público:** https://github.com/luiscarlosperezcastro-boop/classic-motor-rally
 
-**Aplicación desplegada:** PENDIENTE — añade aquí la URL pública de Vercel.
+**Aplicación desplegada:** https://classic-motor-rally-plum.vercel.app/
 
 ## Lista de comprobación de auditoría
 - [x] Angular con componentes standalone.
