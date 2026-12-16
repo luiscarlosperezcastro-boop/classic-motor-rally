@@ -1,0 +1,81 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.style-block {
+  padding-block: 36px; border-bottom: 1px solid $color-line;
+
+  &__hint { margin: 14px 0 0; color: $color-muted; font-size: $font-size-sm; }
+}
+
+.swatch-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+
+  @include from($bp-tablet) { grid-template-columns: repeat(4, 1fr); }
+}
+
+.swatch {
+  display: grid; gap: 4px; font-size: $font-size-sm;
+
+  &__color { height: 90px; border: 1px solid rgba(0, 0, 0, .08); }
+  &__name { font-weight: 700; }
+  &__token { color: $color-leather; font-size: 11px; }
+  &__use { color: $color-muted; }
+}
+
+.type-sample {
+  display: grid; gap: 6px; padding: 20px; background: $color-ivory;
+
+  &__label { margin-top: 14px; color: $color-leather; @include label-caps(9px); }
+  &__display, &__heading, &__subheading { margin: 0; font-family: $font-display; font-weight: 500; line-height: 1.15; }
+  &__display { font-size: 34px; }
+  &__heading { font-size: 28px; }
+  &__subheading { font-size: 21px; }
+  &__body { max-width: 550px; margin: 0; color: $color-muted; }
+  &__caption { margin: 0; color: $color-muted; @include label-caps; }
+
+  @include from($bp-tablet) {
+    padding: 30px;
+
+    &__display { font-size: 54px; }
+    &__heading { font-size: 36px; }
+  }
+}
+
+.state-table {
+  display: grid; gap: 18px;
+
+  &__row { display: grid; gap: 10px; }
+  &__name { color: $color-muted; @include label-caps; }
+  &__states { display: flex; flex-direction: column; gap: 12px; }
+
+  @include from($bp-mobile) {
+    &__states { flex-direction: row; flex-wrap: wrap; }
+  }
+}
+
+.component-samples {
+  display: grid; gap: 18px;
+
+  @include from($bp-tablet) { grid-template-columns: repeat(3, 1fr); align-items: start; }
+}
+
+.sample-card {
+  padding: 20px; border: 1px solid $color-line; background: $color-white;
+
+  &__title { margin: 5px 0; font-size: 21px; }
+  &__text { margin: 0; color: $color-muted; font-size: $font-size-sm; }
+}
+
+.spacing-samples {
+  display: grid; gap: 10px; margin: 0; padding: 0; list-style: none;
+
+  &__item { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 12px; color: $color-muted; font-size: $font-size-sm; }
+  &__bar { display: block; height: 18px; background: $color-gold; }
+
+  // Una barra por token de espaciado, generada desde el mapa $spaces
+  @each $step, $value in $spaces {
+    &__bar--#{$step} { width: $value; }
+  }
+}
+
+.sample-card__tags, .sample-card__link { margin: 14px 0 0; }

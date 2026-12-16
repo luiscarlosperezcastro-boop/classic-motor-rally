@@ -1,22 +1,67 @@
-// Design tokens globales Classic Motor
-$color-racing: #173b2d;
+// =============================================================
+// Design tokens globales · Classic Motor
+// Único punto de verdad para colores, tipografía, espaciado y breakpoints.
+// =============================================================
+
+// --- Paleta cromática -----------------------------------------
+$color-racing: #173b2d;        // British Racing Green (principal)
 $color-racing-dark: #10291f;
-$color-leather: #8b5e3c;
-$color-burgundy: #6e2638;
-$color-gold: #c7a66a;
-$color-ivory: #f4f0e7;
-$color-paper: #fbfaf6;
-$color-ink: #252724;
-$color-muted: #77776f;
+$color-leather: #8b5e3c;       // Cuero (acentos cálidos)
+$color-burgundy: #6e2638;      // Burdeos (errores / detalles)
+$color-gold: #c7a66a;          // Oro envejecido (llamadas a la acción)
+$color-gold-light: #d7bc89;
+$color-chrome: #c9cdd1;        // Cromado (líneas y brillos)
+$color-ivory: #f4f0e7;         // Marfil (fondos secundarios)
+$color-paper: #fbfaf6;         // Papel (fondo base)
+$color-ink: #252724;           // Carbón (texto)
+$color-muted: #6b6b63;         // Texto secundario (contraste AA sobre papel)
 $color-line: #ded9ce;
+$color-white: #ffffff;
+$color-footer: #17231d;
+
+// Mapa usado para generar custom properties y la guía de estilo
+$colors: (
+  'racing': $color-racing,
+  'leather': $color-leather,
+  'burgundy': $color-burgundy,
+  'gold': $color-gold,
+  'chrome': $color-chrome,
+  'ivory': $color-ivory,
+  'paper': $color-paper,
+  'ink': $color-ink
+);
+
+// --- Tipografía -----------------------------------------------
 $font-display: 'Playfair Display', Georgia, serif;
 $font-body: 'DM Sans', Arial, sans-serif;
-$space-1: .5rem;
-$space-2: 1rem;
-$space-3: 1.5rem;
-$space-4: 2rem;
-$space-5: 3rem;
-$space-6: 4.5rem;
+
+$font-size-xs: 10px;
+$font-size-sm: 12px;
+$font-size-base: 15px;
+$font-size-md: 18px;
+$font-size-lg: 24px;
+$font-size-xl: 34px;
+$font-size-xxl: 48px;
+
+// --- Espaciado ------------------------------------------------
+$space-1: .5rem;   //  8px
+$space-2: 1rem;    // 16px
+$space-3: 1.5rem;  // 24px
+$space-4: 2rem;    // 32px
+$space-5: 3rem;    // 48px
+$space-6: 4.5rem;  // 72px
+
+$spaces: (1: $space-1, 2: $space-2, 3: $space-3, 4: $space-4, 5: $space-5, 6: $space-6);
+
+// --- Forma y profundidad --------------------------------------
 $container: 1160px;
+$container-wide: 1240px;
 $radius-sm: 2px;
 $shadow-soft: 0 14px 40px rgba(27, 35, 29, .08);
+$transition: .2s ease;
+
+// --- Breakpoints (mobile-first, min-width) --------------------
+$bp-mobile: 375px;
+$bp-tablet: 768px;
+$bp-laptop: 1024px;
+$bp-desktop: 1440px;

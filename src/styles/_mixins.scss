@@ -1,0 +1,19 @@
+@use 'variables' as *;
+
+// Media query mobile-first: @include from($bp-tablet) { ... }
+@mixin from($breakpoint) {
+  @media (min-width: $breakpoint) { @content; }
+}
+
+// Texto pequeño en mayúsculas con espaciado (etiquetas, eyebrows)
+@mixin label-caps($size: $font-size-xs) {
+  font-size: $size;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+// Enlace "estirado": todo el bloque padre (position: relative) es clicable
+@mixin stretched-link {
+  &::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+}

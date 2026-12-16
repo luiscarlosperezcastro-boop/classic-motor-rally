@@ -1,0 +1,29 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.app-main { min-height: 60vh; }
+
+.container {
+  width: calc(100% - 24px);
+  margin-inline: auto;
+
+  @include from($bp-mobile) { width: calc(100% - 32px); }
+  @include from($bp-tablet) { width: min(calc(100% - 48px), $container); }
+  @include from($bp-desktop) { width: min(calc(100% - 80px), $container-wide); }
+}
+
+.section { padding-block: $space-5; }
+.section--tinted { background: $color-ivory; }
+@include from($bp-tablet) { .section { padding-block: $space-6; } }
+
+.skip-link {
+  position: absolute; top: -60px; left: 12px; z-index: 20;
+  padding: 10px 14px; background: $color-gold; color: $color-ink; font-weight: 700;
+
+  &:focus { top: 12px; }
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}

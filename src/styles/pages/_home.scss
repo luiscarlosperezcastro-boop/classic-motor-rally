@@ -1,0 +1,112 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.hero {
+  position: relative; display: flex; min-height: 540px; align-items: center; overflow: hidden;
+  background: $color-racing-dark; color: $color-white;
+
+  &__image, &__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+  &__image { object-fit: cover; object-position: center 56%; }
+  &__shade { background: linear-gradient(90deg, rgba(10, 25, 18, .9), rgba(10, 25, 18, .55) 60%, rgba(10, 25, 18, .2)); }
+  &__content { position: relative; z-index: 1; padding-block: 72px 120px; }
+  &__title { max-width: 760px; margin-bottom: 20px; font-size: 38px; }
+  &__accent { color: #d8c29a; font-style: italic; }
+  &__lead { max-width: 470px; color: rgba(255, 255, 255, .82); font-size: 16px; }
+  &__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 32px; }
+  &__stamp {
+    position: absolute; right: 18px; bottom: 20px; display: grid; width: 65px; height: 85px; place-content: center;
+    border: 1px solid rgba(215, 190, 143, .7); color: #e4d2ad; text-align: center;
+  }
+  &__stamp-number { font-family: $font-display; font-size: 27px; line-height: 1.1; }
+  &__stamp-label { font-size: 8px; letter-spacing: .2em; }
+
+  @include from($bp-mobile) {
+    &__title { font-size: 44px; }
+    &__actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 26px; }
+  }
+  @include from($bp-tablet) {
+    min-height: 600px;
+
+    &__content { padding-block: 90px; }
+    &__title { font-size: 62px; }
+    &__stamp { right: 40px; bottom: 50px; width: 86px; height: 112px; }
+    &__stamp-number { font-size: 35px; }
+  }
+  @include from($bp-desktop) {
+    min-height: 700px;
+
+    &__title { font-size: 76px; }
+    &__stamp { right: calc((100vw - #{$container-wide}) / 2); }
+  }
+}
+
+.intro {
+  display: grid; gap: 30px;
+
+  &__text { max-width: 480px; color: $color-muted; }
+
+  @include from($bp-tablet) { grid-template-columns: 1fr 1fr; gap: 10%; align-items: end; }
+}
+
+.section-heading {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 30px;
+
+  @include from($bp-tablet) { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+}
+
+.featured-grid {
+  display: grid; gap: 16px;
+
+  @include from($bp-tablet) { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+}
+
+.feature-card {
+  position: relative; display: grid; grid-template-columns: 1fr; background: $color-paper;
+  transition: box-shadow $transition;
+
+  &:hover { box-shadow: $shadow-soft; }
+  &:has(.feature-card__link:focus-visible) { outline: 3px solid $color-gold; outline-offset: 4px; }
+
+  &__image { width: 100%; height: 190px; object-fit: cover; }
+  &__body { padding: 20px; }
+  &__meta { color: $color-leather; @include label-caps(9px); }
+  &__title { margin: 9px 0; font-size: 23px; }
+  &__link { @include stretched-link; }
+  &__link:focus-visible { outline: none; }
+  &__text { margin: 0; color: $color-muted; font-size: 13px; }
+
+  @include from($bp-mobile) {
+    grid-template-columns: 42% 1fr;
+
+    &__image { height: 100%; min-height: 160px; }
+  }
+  @include from($bp-tablet) {
+    grid-template-columns: 1fr;
+
+    &__image { height: 210px; }
+  }
+}
+
+.meeting {
+  display: grid; gap: 30px;
+
+  &__text { max-width: 420px; margin-block: 22px; color: $color-muted; }
+  &__map { position: relative; min-height: 300px; overflow: hidden; border: 1px solid $color-line; background: #e5e5d8; }
+  &__iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.75) sepia(.12); }
+
+  @include from($bp-tablet) {
+    grid-template-columns: .8fr 1.2fr; gap: 8%; align-items: center;
+
+    &__map { min-height: 380px; }
+  }
+}
+
+.cta-band {
+  padding-block: 48px; background: $color-racing; color: $color-white;
+
+  &__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 25px; }
+
+  @include from($bp-tablet) {
+    &__inner { flex-direction: row; align-items: center; justify-content: space-between; }
+  }
+}

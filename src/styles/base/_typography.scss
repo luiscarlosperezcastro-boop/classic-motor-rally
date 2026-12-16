@@ -1,0 +1,31 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Antetítulo
+.eyebrow {
+  margin: 0 0 12px; color: $color-leather;
+  @include label-caps;
+
+  &--light { color: $color-gold; }
+}
+
+// Bloque de títulos reutilizable
+.heading {
+  margin-bottom: $space-3; font-size: $font-size-xl;
+
+  &__accent { color: $color-leather; font-style: italic; }
+  &--light { color: $color-white; }
+  &--light &__accent { color: $color-gold; }
+  &--md { font-size: $font-size-lg; }
+  &--sm { margin-bottom: $space-1; font-size: 21px; }
+  &--flush { margin-bottom: 0; }
+
+  @include from($bp-tablet) {
+    font-size: 42px;
+
+    &--md { font-size: 28px; }
+    &--sm { font-size: 22px; }
+  }
+}
+
+.lead { max-width: 580px; color: $color-muted; }

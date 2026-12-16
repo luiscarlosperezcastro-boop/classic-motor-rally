@@ -1,0 +1,66 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.vehicle-detail {
+  display: grid; gap: 34px;
+
+  &__media { margin: 0; }
+  &__image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: $color-ivory; }
+  &__caption { margin-top: 10px; color: $color-muted; font-size: $font-size-sm; }
+  &__story { max-width: 760px; padding-top: $space-3; border-top: 1px solid $color-line; }
+  &__text { color: $color-muted; }
+  &__tags { margin-block: 22px 30px; }
+
+  @include from($bp-tablet) {
+    grid-template-columns: 1.15fr 1fr; gap: 48px 6%; align-items: start;
+
+    &__story { grid-column: 1 / -1; }
+  }
+}
+
+.key-stats {
+  display: grid; grid-template-columns: 1fr; margin: 0 0 22px; padding: 0; list-style: none;
+  border: 1px solid $color-line; background: $color-white;
+
+  &__item { display: grid; gap: 2px; padding: 14px 6px; text-align: center; }
+  &__item + &__item { border-top: 1px solid $color-line; }
+  &__value { color: $color-racing; font-family: $font-display; font-size: 19px; line-height: 1.2; white-space: nowrap; }
+  &__label { color: $color-muted; @include label-caps; }
+
+  @include from($bp-mobile) {
+    grid-template-columns: repeat(3, 1fr);
+
+    &__item + &__item { border-top: 0; border-left: 1px solid $color-line; }
+  }
+  @include from($bp-tablet) {
+    &__value { font-size: 22px; }
+  }
+}
+
+.spec-list {
+  margin: 0;
+
+  &__row { display: grid; gap: 2px; padding-block: 11px; border-bottom: 1px solid $color-line; }
+  &__term { color: $color-leather; @include label-caps(11px); }
+  &__value { margin: 0; font-size: 14px; }
+
+  @include from($bp-mobile) {
+    &__row { grid-template-columns: 38% 1fr; gap: 16px; }
+  }
+}
+
+.vehicle-pager {
+  display: grid; gap: 16px; padding-bottom: $space-5;
+
+  &__link { display: grid; gap: 2px; padding: 16px 20px; border: 1px solid $color-line; background: $color-white; transition: box-shadow $transition; }
+  &__link:hover { box-shadow: $shadow-soft; }
+  &__label { color: $color-leather; @include label-caps; }
+  &__name { font-family: $font-display; font-size: 18px; }
+  &__all { justify-self: center; }
+
+  @include from($bp-tablet) {
+    grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding-bottom: $space-6;
+
+    &__link--next { text-align: right; }
+  }
+}

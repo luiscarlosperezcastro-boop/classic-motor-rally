@@ -1,0 +1,18 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.site-footer {
+  padding-block: 42px; background: $color-footer; color: rgba(255, 255, 255, .75);
+
+  &__inner { display: grid; gap: 20px; }
+  &__brand { color: $color-white; font-family: $font-display; font-size: 19px; letter-spacing: .08em; }
+  &__text { margin: 6px 0 0; font-size: $font-size-sm; }
+  &__links { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: $font-size-sm; }
+  &__link:hover { color: $color-gold; }
+  &__copy { margin: 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .15); font-size: 11px; }
+
+  @include from($bp-tablet) {
+    &__inner { grid-template-columns: 1fr auto; }
+    &__copy { grid-column: 1 / -1; }
+  }
+}

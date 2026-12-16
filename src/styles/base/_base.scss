@@ -1,0 +1,23 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// Tokens expuestos como custom properties (consumidos en vivo por /guia-estilo)
+:root {
+  @each $name, $value in $colors { --color-#{$name}: #{$value}; }
+  @each $step, $value in $spaces { --space-#{$step}: #{$value}; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: $color-paper; color: $color-ink; font-family: $font-body; font-size: $font-size-base; line-height: 1.7; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: $font-display; font-weight: 500; line-height: 1.12; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid $color-gold; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

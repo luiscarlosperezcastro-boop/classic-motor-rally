@@ -1,0 +1,13 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.catalog {
+  &__toolbar { display: flex; flex-direction: column; gap: 20px; }
+  &__filters { display: grid; gap: 14px; }
+  &__count { margin: 28px 0 14px; color: $color-muted; font-size: $font-size-sm; }
+
+  @include from($bp-tablet) {
+    &__toolbar { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    &__filters { grid-template-columns: 220px 220px; }
+  }
+}

@@ -1,0 +1,39 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.register {
+  display: grid; gap: 30px;
+
+  &__text { margin-top: 22px; color: $color-muted; font-size: 14px; }
+
+  @include from($bp-tablet) { grid-template-columns: .8fr 1.2fr; gap: 5%; align-items: start; }
+  @include from($bp-desktop) { grid-template-columns: .7fr 1.3fr; gap: 9%; }
+}
+
+.register-note {
+  margin-top: 35px; padding: 20px; border-left: 3px solid $color-gold; background: $color-ivory;
+
+  &__title { font-family: $font-display; font-size: 19px; }
+  &__text { margin: 6px 0 0; color: $color-muted; font-size: $font-size-sm; }
+}
+
+.register-form {
+  padding: 20px; border: 1px solid $color-line; background: $color-white;
+
+  &__fieldset { margin: 0; padding: 0; border: 0; }
+  &__fieldset + &__fieldset { margin-top: 32px; padding-top: 25px; border-top: 1px solid $color-line; }
+  &__legend { margin-bottom: 18px; padding: 0; font-family: $font-display; font-size: 22px; }
+  &__grid { display: grid; gap: 16px; }
+  &__consent { margin-block: 24px 16px; }
+
+  @include from($bp-mobile) {
+    &__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @include from($bp-tablet) { padding: 30px; }
+}
+
+.success-message {
+  margin-top: 18px; padding: 15px; border: 1px solid #9db5a3; background: #edf4ee; color: $color-racing;
+
+  &__text { margin: 4px 0 0; font-size: $font-size-sm; }
+}

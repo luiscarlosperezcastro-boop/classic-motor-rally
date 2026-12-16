@@ -1,0 +1,38 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.vehicle-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid $color-line; background: $color-white;
+  transition: box-shadow $transition, transform $transition;
+
+  &:hover { box-shadow: $shadow-soft; transform: translateY(-3px); }
+  &:has(.vehicle-card__link:focus-visible) { outline: 3px solid $color-gold; outline-offset: 4px; }
+
+  &__media { position: relative; height: 220px; background: $color-ivory; }
+  &__image { width: 100%; height: 100%; object-fit: cover; }
+  &__badge { position: absolute; right: 12px; bottom: 12px; }
+  &__body { display: flex; flex: 1; flex-direction: column; padding: 20px; }
+  &__meta { margin-bottom: 5px; font-size: 9px; }
+  &__title { margin-bottom: 12px; font-size: 25px; }
+  &__link { @include stretched-link; }
+  &__link:focus-visible { outline: none; }
+  &__specs {
+    display: flex; gap: 20px; margin: 0; padding: 10px 0; list-style: none;
+    border-block: 1px solid $color-line; color: $color-leather; font-size: 11px; font-weight: 700;
+  }
+  &__text { margin: 12px 0 0; color: $color-muted; font-size: 13px; }
+  &__more {
+    align-self: flex-start; margin-top: auto; padding-top: 14px;
+    border-bottom: 1px solid $color-gold; color: $color-racing;
+    @include label-caps(11px);
+    letter-spacing: .08em;
+  }
+}
+
+.vehicle-grid {
+  display: grid; grid-template-columns: 1fr; gap: 22px;
+
+  @include from($bp-tablet) { grid-template-columns: repeat(2, 1fr); }
+  @include from($bp-laptop) { grid-template-columns: repeat(3, 1fr); }
+}
