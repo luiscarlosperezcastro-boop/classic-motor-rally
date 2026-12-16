@@ -22,6 +22,7 @@ export interface Vehicle {
   weight: string;
   description: string;
   highlights: string[];
+  featured: boolean;
 }
 
 @Injectable({ providedIn: 'root' })

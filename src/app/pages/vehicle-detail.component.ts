@@ -8,73 +8,73 @@ import { Vehicle, VehicleService } from '../data/vehicle.service';
   imports: [RouterLink],
   template: `
     @if (loading()) {
-      <section class="container section-pad"><p class="notice">Cargando ficha…</p></section>
+      <section class="section container"><p class="notice">Cargando ficha…</p></section>
     } @else if (error()) {
-      <section class="container section-pad"><p class="notice">No se ha podido cargar la ficha. Comprueba que el servidor está activo.</p></section>
+      <section class="section container"><p class="notice">No se ha podido cargar la ficha. Comprueba que el servidor está activo.</p></section>
     } @else if (!vehicle()) {
-      <section class="container section-pad vehicle-missing">
+      <section class="section container">
         <p class="notice">No existe ningún vehículo con esta referencia.</p>
-        <a class="button button--dark" routerLink="/vehiculos">Volver al catálogo</a>
+        <p><a class="button button--dark" routerLink="/vehiculos">Volver al catálogo</a></p>
       </section>
     } @else {
       @let v = vehicle()!;
-      <section class="page-hero page-hero--compact vehicle-hero">
+      <section class="page-hero">
         <div class="container">
           <nav class="breadcrumb" aria-label="Ruta de navegación">
-            <a routerLink="/vehiculos">Vehículos</a><span aria-hidden="true">/</span><span aria-current="page">{{ v.brand }} {{ v.model }}</span>
+            <a class="breadcrumb__link" routerLink="/vehiculos">Vehículos</a><span aria-hidden="true">/</span><span aria-current="page">{{ v.brand }} {{ v.model }}</span>
           </nav>
           <p class="eyebrow eyebrow--light">{{ v.brand }} · {{ v.category }}</p>
-          <h1>{{ v.model }} <em>{{ v.year }}</em></h1>
-          <p>{{ v.history }}</p>
+          <h1 class="page-hero__title">{{ v.model }} <em class="page-hero__accent">{{ v.year }}</em></h1>
+          <p class="page-hero__text">{{ v.history }}</p>
         </div>
       </section>
 
-      <section class="container section-pad vehicle-detail">
+      <section class="section container vehicle-detail" aria-label="Ficha del vehículo">
         <figure class="vehicle-detail__media">
-          <img [src]="v.image" [alt]="v.alt">
-          <figcaption>{{ v.brand }} {{ v.model }} · {{ v.origin }}</figcaption>
+          <img class="vehicle-detail__image" [src]="v.image" [alt]="v.alt">
+          <figcaption class="vehicle-detail__caption">{{ v.brand }} {{ v.model }} · {{ v.origin }}</figcaption>
         </figure>
 
-        <div class="vehicle-detail__info">
+        <article class="vehicle-detail__info" aria-labelledby="specs-title">
           <p class="eyebrow">FICHA TÉCNICA</p>
-          <h2>Características</h2>
-          <ul class="vehicle-detail__key" aria-label="Datos principales">
-            <li><strong>{{ v.power }}</strong><span>Potencia</span></li>
-            <li><strong>{{ v.topSpeed }}</strong><span>Velocidad máx.</span></li>
-            <li><strong>{{ v.weight }}</strong><span>Peso</span></li>
+          <h2 id="specs-title" class="heading heading--md">Características</h2>
+          <ul class="key-stats" aria-label="Datos principales">
+            <li class="key-stats__item"><strong class="key-stats__value">{{ v.power }}</strong><span class="key-stats__label">Potencia</span></li>
+            <li class="key-stats__item"><strong class="key-stats__value">{{ v.topSpeed }}</strong><span class="key-stats__label">Velocidad máx.</span></li>
+            <li class="key-stats__item"><strong class="key-stats__value">{{ v.weight }}</strong><span class="key-stats__label">Peso</span></li>
           </ul>
           <dl class="spec-list">
-            <div><dt>Marca</dt><dd>{{ v.brand }}</dd></div>
-            <div><dt>Modelo</dt><dd>{{ v.model }}</dd></div>
-            <div><dt>Año</dt><dd>{{ v.year }}</dd></div>
-            <div><dt>Categoría</dt><dd>{{ v.category }}</dd></div>
-            <div><dt>Origen</dt><dd>{{ v.origin }}</dd></div>
-            <div><dt>Motor</dt><dd>{{ v.engine }}</dd></div>
-            <div><dt>Cilindrada</dt><dd>{{ v.displacement }}</dd></div>
-            <div><dt>Transmisión</dt><dd>{{ v.transmission }}</dd></div>
-            <div><dt>Tracción</dt><dd>{{ v.drivetrain }}</dd></div>
-            <div><dt>Aceleración</dt><dd>{{ v.acceleration }}</dd></div>
+            <div class="spec-list__row"><dt class="spec-list__term">Marca</dt><dd class="spec-list__value">{{ v.brand }}</dd></div>
+            <div class="spec-list__row"><dt class="spec-list__term">Modelo</dt><dd class="spec-list__value">{{ v.model }}</dd></div>
+            <div class="spec-list__row"><dt class="spec-list__term">Año</dt><dd class="spec-list__value">{{ v.year }}</dd></div>
+            <div class="spec-list__row"><dt class="spec-list__term">Categoría</dt><dd class="spec-list__value">{{ v.category }}</dd></div>
+            <div class="spec-list__row"><dt class="spec-list__term">Origen</dt><dd class="spec-list__value">{{ v.origin }}</dd></div>
+            <div class="spec-list__row"><dt class="spec-list__term">Motor</dt><dd class="spec-list__value">{{ v.engine }}</dd></div>
+            <div class="spec-list__row"><dt class="spec-list__term">Cilindrada</dt><dd class="spec-list__value">{{ v.displacement }}</dd></div>
+            <div class="spec-list__row"><dt class="spec-list__term">Transmisión</dt><dd class="spec-list__value">{{ v.transmission }}</dd></div>
+            <div class="spec-list__row"><dt class="spec-list__term">Tracción</dt><dd class="spec-list__value">{{ v.drivetrain }}</dd></div>
+            <div class="spec-list__row"><dt class="spec-list__term">Aceleración</dt><dd class="spec-list__value">{{ v.acceleration }}</dd></div>
           </dl>
-        </div>
+        </article>
 
-        <div class="vehicle-detail__story">
+        <article class="vehicle-detail__story" aria-labelledby="story-title">
           <p class="eyebrow">HISTORIA</p>
-          <h2>Sobre este <em>modelo</em></h2>
-          <p>{{ v.description }}</p>
-          <ul class="vehicle-detail__highlights">
-            @for (item of v.highlights; track item) { <li>{{ item }}</li> }
+          <h2 id="story-title" class="heading heading--md">Sobre este <em class="heading__accent">modelo</em></h2>
+          <p class="vehicle-detail__text">{{ v.description }}</p>
+          <ul class="vehicle-detail__tags tag-list" aria-label="Aspectos destacados">
+            @for (item of v.highlights; track item) { <li class="tag-list__item">{{ item }}</li> }
           </ul>
           <a class="button button--gold" routerLink="/inscripcion">Inscribir un vehículo</a>
-        </div>
+        </article>
       </section>
 
-      <nav class="container vehicle-pager" aria-label="Otros vehículos">
+      <nav class="vehicle-pager container" aria-label="Otros vehículos">
         @if (prev(); as p) {
-          <a class="vehicle-pager__link" [routerLink]="['/vehiculos', p.id]"><small>← Anterior</small><span>{{ p.brand }} {{ p.model }}</span></a>
+          <a class="vehicle-pager__link" [routerLink]="['/vehiculos', p.id]"><span class="vehicle-pager__label">← Anterior</span><span class="vehicle-pager__name">{{ p.brand }} {{ p.model }}</span></a>
         } @else { <span></span> }
-        <a class="text-link" routerLink="/vehiculos">Ver todo el catálogo</a>
+        <a class="vehicle-pager__all text-link" routerLink="/vehiculos">Ver todo el catálogo</a>
         @if (next(); as n) {
-          <a class="vehicle-pager__link vehicle-pager__link--next" [routerLink]="['/vehiculos', n.id]"><small>Siguiente →</small><span>{{ n.brand }} {{ n.model }}</span></a>
+          <a class="vehicle-pager__link vehicle-pager__link--next" [routerLink]="['/vehiculos', n.id]"><span class="vehicle-pager__label">Siguiente →</span><span class="vehicle-pager__name">{{ n.brand }} {{ n.model }}</span></a>
         } @else { <span></span> }
       </nav>
     }

@@ -22,7 +22,8 @@
       "Motor bóxer refrigerado por aire",
       "Inyección mecánica de combustible",
       "Carrocería de acero galvanizado parcialmente"
-    ]
+    ],
+    "featured": true
   },
   {
     "id": 2,
@@ -47,7 +48,8 @@
       "Techo rígido desmontable «Pagoda»",
       "Habitáculo con zonas de deformación",
       "Dirección asistida opcional"
-    ]
+    ],
+    "featured": false
   },
   {
     "id": 3,
@@ -72,7 +74,8 @@
       "Suspensión trasera independiente",
       "Frenos de disco en las cuatro ruedas",
       "Capó delantero de una sola pieza"
-    ]
+    ],
+    "featured": true
   },
   {
     "id": 4,
@@ -97,7 +100,8 @@
       "Peso inferior a 900 kg",
       "Mecánica robusta y accesible",
       "Palmarés en rallyes internacionales"
-    ]
+    ],
+    "featured": false
   },
   {
     "id": 5,
@@ -122,7 +126,8 @@
       "Diseño de Pininfarina",
       "Bloque de aluminio con doble árbol",
       "Capota de lona plegable"
-    ]
+    ],
+    "featured": true
   },
   {
     "id": 6,
@@ -147,6 +152,7 @@
       "Inyección mecánica Kugelfischer",
       "Carrocería compacta de dos puertas",
       "Precursor de la Serie 3"
-    ]
+    ],
+    "featured": false
   }
 ]
