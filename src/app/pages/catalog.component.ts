@@ -1,12 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
+import { Vehicle, VehicleService } from '../data/vehicle.service';
 
-interface Vehicle {
-  id: number; brand: string; model: string; year: number; category: string;
-  power: string; history: string; image: string; alt: string;
-}
 @Component({
   standalone: true,
+  imports: [RouterLink],
   template: `
     <section class="page-hero page-hero--compact"><div class="container"><p class="eyebrow eyebrow--light">EL GARAJE HISTÓRICO</p><h1>Vehículos <em>participantes</em></h1><p>Descubre las máquinas que forman parte de esta edición.</p></div></section>
     <section class="container section-pad catalog">
@@ -22,7 +20,7 @@ interface Vehicle {
         @for (vehicle of filteredVehicles(); track vehicle.id) {
           <article class="vehicle-card">
             <div class="vehicle-card__image"><img [src]="vehicle.image" [alt]="vehicle.alt"><span>{{ vehicle.year }}</span></div>
-            <div class="vehicle-card__body"><p class="eyebrow">{{ vehicle.brand }} · {{ vehicle.category }}</p><h3>{{ vehicle.model }}</h3><div class="vehicle-card__specs"><span>◈ {{ vehicle.power }}</span><span>◷ {{ vehicle.year }}</span></div><p>{{ vehicle.history }}</p></div>
+            <div class="vehicle-card__body"><p class="eyebrow">{{ vehicle.brand }} · {{ vehicle.category }}</p><h3><a class="vehicle-card__link" [routerLink]="['/vehiculos', vehicle.id]">{{ vehicle.model }}</a></h3><div class="vehicle-card__specs"><span>◈ {{ vehicle.power }}</span><span>◷ {{ vehicle.year }}</span></div><p>{{ vehicle.history }}</p><span class="vehicle-card__more" aria-hidden="true">Ver características →</span></div>
           </article>
         } @empty { <p class="notice">No hay vehículos para esta categoría.</p> }
       </div>
@@ -30,7 +28,6 @@ interface Vehicle {
   `
 })
 export class CatalogComponent {
-  private readonly http = inject(HttpClient);
   readonly vehicles = signal<Vehicle[]>([]);
   readonly category = signal('Todas');
   readonly loading = signal(true);
@@ -40,7 +37,7 @@ export class CatalogComponent {
     return selected === 'Todas' ? this.vehicles() : this.vehicles().filter(v => v.category === selected);
   });
   constructor() {
-    this.http.get<Vehicle[]>('assets/data/vehicles.json').subscribe({
+    inject(VehicleService).getAll().subscribe({
       next: data => { this.vehicles.set(data); this.loading.set(false); },
       error: () => { this.error.set(true); this.loading.set(false); }
     });
